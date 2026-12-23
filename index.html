@@ -17,6 +17,7 @@ details{background:var(--card);border-radius:12px;margin-bottom:8px;padding:11px
 summary{list-style:none;display:flex;gap:10px}summary b{color:var(--acc);min-width:38px}
 small,#n{color:var(--mut)}img{max-width:100%;border-radius:8px;margin-top:8px}a{color:var(--acc)}
 #more{display:block;margin:8px auto}
+img.th{width:64px;height:48px;object-fit:cover;margin:0 0 0 auto;order:2;flex:none}
 </style></head><body><main>
 <h1>Каталог технологий</h1>
 <details id="ai" hidden><summary>Спросить ИИ</summary><div class="row"><input id="aq" placeholder="Вопрос о технике"><button id="ab">Спросить</button></div><p id="aa" style="white-space:pre-wrap"></p></details>
@@ -37,6 +38,7 @@ function draw(){const q=norm($('q').value),c=$('c').value,y=+$('y').value||9999;
 const r=D.filter(i=>(!cat||i[3]==cat)&&(!c||i[2].includes(c))&&i[1]<=y&&norm(i[0]+' '+i[7]).includes(q));
 $('n').textContent='Найдено: '+r.length;$('list').textContent='';
 r.slice(0,lim).forEach(i=>{const d=el('details',null,$('list')),s=el('summary',null,d);el('b',i[1],s);
+if(i[5]){const t=el('img',null,s);t.className='th';t.loading='lazy';t.alt='';t.onerror=()=>t.remove();t.src=i[5].replace('width=800','width=160')}
 const w=el('span',i[0],s);el('br',null,w);el('small',[i[2].join(', '),i[3]].filter(Boolean).join(' · '),w);
 d.ontoggle=()=>{if(!d.open||d.dataset.f)return;d.dataset.f=1;
 if(i[5]){const m=el('img',null,d);m.onerror=()=>m.remove();m.src=i[5]}
